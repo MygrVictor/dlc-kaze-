@@ -200,6 +200,7 @@ const TITRES = {
   "/": "Drive Line Connect Mobilité — Convoyage, transport et affrètement de véhicules",
   "/etre-rappele": "Être rappelé par un expert convoyage — Drive Line Connect Mobilité",
   "/devenir-convoyeur": "Devenir convoyeur partenaire — Drive Line Connect Mobilité",
+  "/mentions-legales": "Mentions légales — Drive Line Connect Mobilité",
   "/login": "Connexion — Drive Line Connect Mobilité",
 };
 
@@ -385,13 +386,13 @@ export default function PublicLayout() {
             }}
           >
             {[
-              "Mentions légales",
-              "Politique de confidentialité",
-              "Politique des cookies",
-            ].map((label) => (
-              <a
+              { label: "Mentions légales", to: "/mentions-legales" },
+              { label: "Politique de confidentialité" },
+              { label: "Politique des cookies" },
+            ].map(({ label, to }) => (
+              <Link
                 key={label}
-                href="#"
+                to={to || "#"}
                 style={{ transition: "color 0.2s" }}
                 onMouseEnter={(e) => (e.target.style.color = "var(--amber)")}
                 onMouseLeave={(e) =>
@@ -399,7 +400,7 @@ export default function PublicLayout() {
                 }
               >
                 {label}
-              </a>
+              </Link>
             ))}
           </div>
           <div

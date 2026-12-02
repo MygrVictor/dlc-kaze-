@@ -1,0 +1,25 @@
+{
+  "raisonSociale": "DRIVE LINE CONNECT",
+  "sigle": "DLC",
+  "nomCommercial": "Drive Line Connect Mobilité",
+  "formeJuridique": "Société à responsabilité limitée (SARL)",
+  "siren": "982 423 113",
+  "siret": "982 423 113 00025",
+  "rcs": "RCS Angers 982 423 113",
+  "ape": "49.41A — Transports routiers de fret interurbains",
+  "dateCreation": "8 décembre 2023",
+  "siege": {
+    "ligne": "C/O WEFORGE, 25 rue Lenepveu",
+    "codePostal": "49100",
+    "ville": "Angers",
+    "pays": "FR"
+  },
+  "telephone": "02 40 82 42 31",
+  "telephoneE164": "+33240824231",
+  "hebergeur": {
+    "nom": "o2switch",
+    "forme": "SAS",
+    "adresse": "222-224 Boulevard Gustave Flaubert, 63000 Clermont-Ferrand",
+    "site": "https://www.o2switch.fr"
+  }
+}

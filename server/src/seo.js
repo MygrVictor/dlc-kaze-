@@ -14,10 +14,11 @@
  * données structurées soient visibles par les visiteurs.
  */
 const faq = require("../../shared/faq-accueil.json");
+const entreprise = require("../../shared/entreprise.json");
 
 const SITE = (process.env.SITE_URL || "https://www.drivelineconnect.com").replace(/\/$/, "");
 const NOM = "Drive Line Connect Mobilité";
-const TELEPHONE = "+33240824231";
+const TELEPHONE = entreprise.telephoneE164;
 const IMAGE = `${SITE}/og-image.png`;
 
 const PAGES = {
@@ -45,6 +46,12 @@ const PAGES = {
     texte:
       "Rejoignez notre réseau de convoyeurs professionnels : missions de convoyage de véhicules en France et en Europe. Candidature en ligne.",
   },
+  "/mentions-legales": {
+    title: `Mentions légales — ${NOM}`,
+    description: `Informations légales de ${NOM} : éditeur, immatriculation, hébergeur.`,
+    titre: "Mentions légales",
+    texte: `${entreprise.raisonSociale} (${entreprise.nomCommercial}), ${entreprise.formeJuridique}, SIREN ${entreprise.siren}, ${entreprise.siege.ligne}, ${entreprise.siege.codePostal} ${entreprise.siege.ville}.`,
+  },
   "/login": {
     title: `Connexion — ${NOM}`,
     description: "Accédez à votre espace Drive Line Connect Mobilité.",
@@ -65,7 +72,17 @@ function donneesStructurees(chemin) {
     "@type": "Organization",
     "@id": `${SITE}/#organisation`,
     name: NOM,
-    alternateName: "Drive Line Connect",
+    legalName: entreprise.raisonSociale,
+    alternateName: ["Drive Line Connect", entreprise.sigle],
+    taxID: entreprise.siren.replace(/ /g, ""),
+    foundingDate: "2023-12-08",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: entreprise.siege.ligne,
+      postalCode: entreprise.siege.codePostal,
+      addressLocality: entreprise.siege.ville,
+      addressCountry: entreprise.siege.pays,
+    },
     url: `${SITE}/`,
     logo: `${SITE}/logo-mobilite.png`,
     telephone: TELEPHONE,
