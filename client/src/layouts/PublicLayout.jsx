@@ -194,6 +194,15 @@ function NavLiens({ sectionActive, surAccueil, allerA }) {
   );
 }
 
+/** Titres d'onglet par page. Au chargement, le serveur les a déjà posés (seo.js) ;
+    ceci les maintient quand on navigue sans recharger. */
+const TITRES = {
+  "/": "Drive Line Connect Mobilité — Convoyage, transport et affrètement de véhicules",
+  "/etre-rappele": "Être rappelé par un expert convoyage — Drive Line Connect Mobilité",
+  "/devenir-convoyeur": "Devenir convoyeur partenaire — Drive Line Connect Mobilité",
+  "/login": "Connexion — Drive Line Connect Mobilité",
+};
+
 export default function PublicLayout() {
   const { user } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -203,6 +212,11 @@ export default function PublicLayout() {
   const surAccueil = pathname === "/";
   const [defile, setDefile] = useState(false);
   useDefilementRoutes();
+
+  useEffect(() => {
+    const titre = TITRES[pathname.replace(/\/+$/, "") || "/"];
+    if (titre) document.title = titre;
+  }, [pathname]);
 
   // La barre s'opacifie dès que la page quitte le haut : elle reste lisible
   // par-dessus n'importe quelle section, claire ou sombre.

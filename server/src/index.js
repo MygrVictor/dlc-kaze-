@@ -1,6 +1,7 @@
 require("./lib/charger-env").chargerEnv();
 
 const path = require("path");
+const { injecterSeo } = require("./seo");
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
@@ -404,6 +405,11 @@ app.get("/api/health", (_req, res) => {
 // ── Servir le client React en production ─────────────────────
 if (isProduction) {
   const clientBuild = path.resolve(__dirname, "../../client/dist");
+  let pageEnMemoire = null;
+  const pageSpa = () => {
+    pageEnMemoire ??= fs.readFileSync(path.join(clientBuild, "index.html"), "utf8");
+    return pageEnMemoire;
+  };
   // Le service worker doit être relu à chaque visite, sinon une mise à
   // jour reste bloquée derrière le cache HTTP du navigateur.
   app.get("/sw.js", (_req, res) => {
@@ -438,7 +444,9 @@ if (isProduction) {
       return res.status(404).type("text/plain").send("Introuvable");
     }
 
-    res.sendFile(path.join(clientBuild, "index.html"));
+    // La page est complétée pour les moteurs de recherche et les robots d'IA
+    // (titre, balises de partage, données structurées) : voir seo.js.
+    res.type("html").send(injecterSeo(pageSpa(), req.path));
   });
 }
 

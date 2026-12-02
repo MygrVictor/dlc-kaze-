@@ -4,6 +4,7 @@ import Confiance from "../components/Confiance";
 import ScenesHero from "../components/ScenesHero";
 import Odometre from "../components/Odometre";
 import SectionChiffres from "../components/SectionChiffres";
+import FaqAccueil from "../components/FaqAccueil";
 import RouteDefilement from "../components/RouteDefilement";
 import usePile from "../lib/usePile";
 import "../vitrine.css";
@@ -543,6 +544,8 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      <FaqAccueil />
 
       {/* ── CONVOYEUR : la route ───────────────────── */}
       {/* Le recrutement se fait au volant : la route file vers l'horizon
