@@ -201,6 +201,7 @@ const TITRES = {
   "/etre-rappele": "Être rappelé par un expert convoyage — Drive Line Connect Mobilité",
   "/devenir-convoyeur": "Devenir convoyeur partenaire — Drive Line Connect Mobilité",
   "/mentions-legales": "Mentions légales — Drive Line Connect Mobilité",
+  "/politique-de-confidentialite": "Politique de confidentialité — Drive Line Connect Mobilité",
   "/login": "Connexion — Drive Line Connect Mobilité",
 };
 
@@ -387,8 +388,8 @@ export default function PublicLayout() {
           >
             {[
               { label: "Mentions légales", to: "/mentions-legales" },
-              { label: "Politique de confidentialité" },
-              { label: "Politique des cookies" },
+              { label: "Politique de confidentialité", to: "/politique-de-confidentialite" },
+              { label: "Politique des cookies", to: "/politique-de-confidentialite#cookies" },
             ].map(({ label, to }) => (
               <Link
                 key={label}

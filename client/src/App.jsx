@@ -16,6 +16,7 @@ const DashboardLayout = lazy(() => import("./layouts/DashboardLayout"));
 // Pages publiques
 const LoginPage = lazy(() => import("./pages/LoginPage"));
 const MentionsLegalesPage = lazy(() => import("./pages/MentionsLegalesPage"));
+const ConfidentialitePage = lazy(() => import("./pages/ConfidentialitePage"));
 const MotDePasseOubliePage = lazy(() => import("./pages/MotDePasseOubliePage"));
 const ReinitialiserMotDePassePage = lazy(
   () => import("./pages/ReinitialiserMotDePassePage"),
@@ -121,6 +122,7 @@ export default function App() {
           <Route path="/devenir-convoyeur" element={<DevenirConvoyeurPage />} />
           <Route path="/etre-rappele" element={<EtreRappelePage />} />
           <Route path="/mentions-legales" element={<MentionsLegalesPage />} />
+          <Route path="/politique-de-confidentialite" element={<ConfidentialitePage />} />
           {/* L'ouverture de compte en libre-service laissait entrer des
             dossiers non qualifiés : les comptes clients sont désormais
             créés par nos soins après l'entretien téléphonique. Les liens

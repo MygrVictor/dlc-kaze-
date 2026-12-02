@@ -2157,3 +2157,25 @@
   color: var(--navy);
   text-decoration: underline;
 }
+.vitrine .legal__contenu h3 {
+  margin: 22px 0 4px;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.vitrine .legal__contenu p {
+  margin: 0 0 12px;
+}
+.vitrine .legal__contenu ul:not(:first-of-type),
+.vitrine .legal__section ul {
+  margin: 8px 0 12px;
+  padding-left: 20px;
+  list-style: disc;
+}
+.vitrine .legal__section {
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+.vitrine .legal__contenu code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+}

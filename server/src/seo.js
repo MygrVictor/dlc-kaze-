@@ -52,6 +52,12 @@ const PAGES = {
     titre: "Mentions légales",
     texte: `${entreprise.raisonSociale} (${entreprise.nomCommercial}), ${entreprise.formeJuridique}, SIREN ${entreprise.siren}, ${entreprise.siege.ligne}, ${entreprise.siege.codePostal} ${entreprise.siege.ville}.`,
   },
+  "/politique-de-confidentialite": {
+    title: `Politique de confidentialité — ${NOM}`,
+    description: `Données personnelles collectées par ${NOM}, finalités, durées de conservation, cookies et exercice de vos droits.`,
+    titre: "Politique de confidentialité",
+    texte: `${entreprise.raisonSociale} est responsable du traitement des données collectées sur ce site. Cette page détaille les données, les finalités, les destinataires, les cookies et vos droits.`,
+  },
   "/login": {
     title: `Connexion — ${NOM}`,
     description: "Accédez à votre espace Drive Line Connect Mobilité.",
