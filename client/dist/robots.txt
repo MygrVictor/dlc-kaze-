@@ -8,5 +8,26 @@ Disallow: /admin/
 Disallow: /dashboard/
 Disallow: /reinitialiser-mot-de-passe
 Disallow: /uploads/
+Disallow: /api/
+
+# Moteurs de réponse à base d'IA : être cité quand on demande « société de
+# convoyage de véhicules » est un objectif, donc on les accueille
+# explicitement sur les pages publiques (les mêmes interdictions s'appliquent).
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /client/
+Disallow: /convoyeur/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /reinitialiser-mot-de-passe
+Disallow: /uploads/
+Disallow: /api/
 
 Sitemap: https://www.drivelineconnect.com/sitemap.xml
