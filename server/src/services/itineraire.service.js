@@ -15,8 +15,11 @@
  */
 const db = require("../db");
 
+// api.openrouteservice.org est coupée depuis le 24/11/2026 (réponse 410) :
+// l'API vit désormais sous api.heigit.org, avec la même clé.
 const ORS_URL =
-  "https://api.openrouteservice.org/v2/directions/driving-car/geojson";
+  process.env.ORS_URL ||
+  "https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson";
 const ORS_TIMEOUT_MS = 6000;
 // Au-delà, la ligne est simplifiée : quelques centaines de points suffisent
 // à l'échelle d'une carte de France et allègent fortement la réponse.
@@ -138,7 +141,14 @@ async function lireCache(cles) {
   const { rows } = await db.query(
     `SELECT cle, distance_km, geometrie FROM itineraires_cache
       WHERE cle = ANY($1)
-        AND (geometrie IS NOT NULL OR created_at > NOW() - INTERVAL '${ECHEC_RETRY_JOURS} days')`,
+        AND (
+          geometrie IS NOT NULL
+          OR (
+            created_at > NOW() - INTERVAL '${ECHEC_RETRY_JOURS} days'
+            -- Les 410 de l'ancienne adresse ne disent rien du trajet : on les ignore.
+            AND COALESCE(echec, '') <> 'OpenRouteService HTTP 410'
+          )
+        )`,
     [cles],
   );
   return new Map(
@@ -190,7 +200,8 @@ async function itineraire(from, to) {
       err.status < 500 &&
       err.status !== 429 &&
       err.status !== 401 &&
-      err.status !== 403
+      err.status !== 403 &&
+      err.status !== 410
     ) {
       await db
         .query(
