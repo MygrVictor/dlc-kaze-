@@ -523,6 +523,17 @@ describe("Routes publiques — cas résiduels", () => {
     email: "public@test.com",
   };
 
+  it.each([
+    ["email tableau", { ...CORPS_CLIENT, email: ["a@b.fr", "c@d.fr"] }],
+    ["email objet", { ...CORPS_CLIENT, email: { $ne: null } }],
+    ["téléphone nombre", { ...CORPS_CLIENT, phone: 612345678 }],
+    ["entreprise objet", { ...CORPS_CLIENT, company: { a: 1 } }],
+  ])("refuse en 400, sans exception, un champ qui n'est pas du texte : %s", async (_n, corps) => {
+    const res = await demander(corps);
+    expect(res.status).toBe(400);
+    expect(res.body.error).toMatch(/invalide/i);
+  });
+
   const LIGNE_DEMANDE = {
     id: "dem-uuid",
     type: "client",

@@ -55,6 +55,24 @@ describe("GET /api/health", () => {
 //  POST /api/auth/login
 // ──────────────────────────────────────────────────────────────
 describe("POST /api/auth/login", () => {
+  // Régression : des alertes « email.toLowerCase is not a function » et
+  // « Illegal arguments: object, string » (bcrypt) arrivaient de la prod.
+  // Un email ou un mot de passe qui n'est pas du texte doit être refusé
+  // en 400, sans toucher la base ni lever d'exception.
+  it.each([
+    ["email objet", { email: { $ne: null }, password: "Test#1234" }],
+    ["email tableau", { email: ["a@b.fr"], password: "Test#1234" }],
+    ["email nombre", { email: 12, password: "Test#1234" }],
+    ["mot de passe objet", { email: "a@b.fr", password: { $ne: null } }],
+    ["mot de passe tableau", { email: "a@b.fr", password: ["x"] }],
+  ])("refuse en 400 sans interroger la base : %s", async (_nom, corps) => {
+    db.query.mockClear();
+    const res = await request(app).post("/api/auth/login").send(corps);
+    expect(res.status).toBe(400);
+    expect(res.body.error).toMatch(/invalide/i);
+    expect(db.query).not.toHaveBeenCalled();
+  });
+
   it("refuse si champs manquants", async () => {
     const res = await request(app).post("/api/auth/login").send({});
     expect(res.status).toBe(400);

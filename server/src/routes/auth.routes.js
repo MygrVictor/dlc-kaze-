@@ -15,6 +15,7 @@ const {
   candidatureLimiter,
 } = require("../middleware/security.middleware");
 const { signerJeton } = require("../lib/session");
+const { champsTextuels } = require("../lib/chaines");
 const emailService = require("../services/email.service");
 const {
   creerLienReinitialisation,
@@ -535,6 +536,26 @@ router.post(
         return res.status(400).json({ error });
       };
 
+      // Même contrôle que sur /login : un champ qui n'est pas du texte
+      // (tableau, objet) ferait planter `trim()` plus bas.
+      if (
+        !champsTextuels(req.body, [
+          "type",
+          "firstName",
+          "lastName",
+          "company",
+          "jobTitle",
+          "email",
+          "phone",
+          "message",
+          "typeIdentite",
+          "assureurRc",
+          "source",
+        ])
+      ) {
+        return refuser("Requête invalide.");
+      }
+
       const allowedTypes = ["client", "convoyeur"];
       if (!allowedTypes.includes(type)) {
         return refuser("Type de demande invalide (client ou convoyeur).");
@@ -774,7 +795,13 @@ router.post(
 // ── Connexion ────────────────────────────────────────────────
 router.post("/login", authLimiter, async (req, res, next) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
+
+    // Un objet ou un tableau à la place du texte ferait planter
+    // `toLowerCase()` ou bcrypt (500 et alerte) : on refuse net.
+    if (!champsTextuels(req.body, ["email", "password"])) {
+      return res.status(400).json({ error: "Requête invalide." });
+    }
 
     if (!email || !password) {
       return res
