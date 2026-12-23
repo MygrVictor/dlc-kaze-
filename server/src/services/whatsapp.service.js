@@ -20,6 +20,7 @@
  *   WHATSAPP_API_VERSION    Version de l'API Graph (défaut : v21.0)
  */
 const axios = require("axios");
+const { remunerationConvoyeur } = require("../lib/confidentialite");
 
 const VERSION_API = process.env.WHATSAPP_API_VERSION || "v21.0";
 const TEMPLATE = process.env.WHATSAPP_TEMPLATE || "mission_disponible";
@@ -173,12 +174,9 @@ async function notifierMissionDisponible(convoyeurs, mission) {
   );
   const depart = parametre(mission.departure_address);
   const arrivee = parametre(mission.arrival_address);
-  const remuneration = parametre(
-    mission.price_convoyeur || mission.price
-      ? `${mission.price_convoyeur || mission.price} €`
-      : "à définir",
-    20,
-  );
+  // Jamais `mission.price` : prix payé par le client (voir lib/confidentialite.js).
+  const montant = remunerationConvoyeur(mission);
+  const remuneration = parametre(montant ? `${montant} €` : "à définir", 20);
 
   await Promise.all(
     convoyeurs.map(async (convoyeur) => {

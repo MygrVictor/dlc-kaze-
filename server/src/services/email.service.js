@@ -11,6 +11,7 @@
  *   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM
  */
 const nodemailer = require("nodemailer");
+const { remunerationConvoyeur } = require("../lib/confidentialite");
 
 const FROM =
   process.env.EMAIL_FROM ||
@@ -432,7 +433,7 @@ async function notifyMissionDisponible(convoyeurs, mission) {
       <div class="info-row"><span class="info-label">Véhicule</span><span class="info-value">${mission.vehicle_brand || ""} ${mission.vehicle_model || ""} — ${mission.vehicle_plate || "N/A"}</span></div>
       <div class="info-row"><span class="info-label">Départ</span><span class="info-value">${mission.departure_address}</span></div>
       <div class="info-row"><span class="info-label">Arrivée</span><span class="info-value">${mission.arrival_address}</span></div>
-      ${mission.price ? `<div class="info-row"><span class="info-label">Rémunération</span><span class="info-value" style="color: #fbbf24; font-weight: bold;">${mission.price_convoyeur || mission.price} €</span></div>` : ""}
+      ${remunerationConvoyeur(mission) ? `<div class="info-row"><span class="info-label">Rémunération</span><span class="info-value" style="color: #fbbf24; font-weight: bold;">${remunerationConvoyeur(mission)} €</span></div>` : ""}
     </div>
     <p style="text-align: center;">
       <a href="${process.env.CLIENT_URL}/convoyeur/disponibles" class="btn">Voir les missions</a>

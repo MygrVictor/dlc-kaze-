@@ -37,21 +37,14 @@ const {
   statistiquesClient,
 } = require("../services/statistiques-client.service");
 
+const { pourClient } = require("../lib/confidentialite");
+
 const router = express.Router();
 const ROLES_CONVOYABLES = ["convoyeur", "admin"];
 
-const ADMIN_ONLY_MISSION_FIELDS = [
-  "purchase_order_number",
-  "comments",
-  "convoyeur_comments",
-];
-
-const missionPourUtilisateur = (mission, user) => {
-  if (!mission || user?.role === "admin") return mission;
-  const copie = { ...mission };
-  for (const champ of ADMIN_ONLY_MISSION_FIELDS) delete copie[champ];
-  return copie;
-};
+// Vue d'une mission selon le demandeur : voir lib/confidentialite.js.
+const missionPourUtilisateur = (mission, user) =>
+  user?.role === "admin" ? mission : pourClient(mission);
 
 async function memoriserAnnonceTelegram(missionId, messageId) {
   const idMessage = Number(messageId);

@@ -21,6 +21,7 @@
  *   TELEGRAM_CHAT_ID    Identifiant du salon (ex. -1001234567890)
  */
 const axios = require("axios");
+const { remunerationConvoyeur } = require("../lib/confidentialite");
 const db = require("../db");
 
 const JETON = process.env.TELEGRAM_BOT_TOKEN;
@@ -96,10 +97,10 @@ function composerAnnonce(mission, lienMission) {
     [mission.vehicle_brand, mission.vehicle_model].filter(Boolean).join(" ") ||
     "Véhicule non précisé";
 
-  const remuneration =
-    mission.price_convoyeur || mission.price
-      ? `${mission.price_convoyeur || mission.price} €`
-      : "à définir";
+  // Jamais `mission.price` : c'est le prix payé par le client, et cette
+  // annonce part dans un groupe de convoyeurs.
+  const montant = remunerationConvoyeur(mission);
+  const remuneration = montant ? `${montant} €` : "à définir";
 
   const lignes = [
     mission.is_urgent ? "*MISSION URGENTE*" : "*Nouvelle mission disponible*",

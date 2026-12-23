@@ -95,14 +95,15 @@ describe("composerAnnonce", () => {
     expect(texte).not.toMatch(/undefined|null|NaN/);
   });
 
-  test("retombe sur price si price_convoyeur est absent", () => {
+  test("n'annonce jamais le prix client si price_convoyeur est absent", () => {
     const texte = telegram.composerAnnonce({
       ...MISSION,
       price_convoyeur: null,
       price: 220,
     });
 
-    expect(texte).toContain("220 €");
+    expect(texte).not.toContain("220");
+    expect(texte).toContain("à définir");
   });
 
   test("ignore une date de départ invalide", () => {

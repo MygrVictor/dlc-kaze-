@@ -172,7 +172,16 @@ describe("POST /api/partner/devis", () => {
     price_ht: 500,
     price_ttc: 600,
     price_convoyeur_ht: 300,
-    breakdown: { base: 400, distance: 100 },
+    breakdown: {
+      fixed: 400,
+      variable: 100,
+      vehicle_multiplier: 1,
+      services: [],
+      services_total: 0,
+      tariff_rule_id: 7,
+      convoyeur_ratio: 0.6,
+      vat_rate: 0.2,
+    },
   };
 
   it.each([
@@ -238,10 +247,29 @@ describe("POST /api/partner/devis", () => {
       distance_km: 465,
       price_ht: 500,
       price_ttc: 600,
-      price_convoyeur_ht: 300,
       expires_at: "2026-09-01",
-      breakdown: { base: 400, distance: 100 },
+      breakdown: {
+        fixed: 400,
+        variable: 100,
+        vehicle_multiplier: 1,
+        services: [],
+        services_total: 0,
+        vat_rate: 0.2,
+      },
     });
+  });
+
+  it("ne renvoie jamais le prix convoyeur, son ratio ni la règle de tarif", async () => {
+    pricingService.computeAutomaticQuote.mockResolvedValue(resultatTarif);
+    pricingService.storeQuote.mockResolvedValue({ id: "quote-1", expires_at: "2026-09-01" });
+
+    const res = await demander({ adresse_depart: "Paris", adresse_arrivee: "Lyon" });
+
+    const texte = JSON.stringify(res.body);
+    expect(texte).not.toMatch(/convoyeur/i);
+    expect(texte).not.toContain("tariff_rule_id");
+    expect(texte).not.toContain("300");
+    expect(texte).not.toContain("0.6");
   });
 
   it("normalise une référence de vente absente à null", async () => {
@@ -582,9 +610,9 @@ describe("POST /api/partner/commandes", () => {
       mission_id: "mission-1",
       status: "DEVIS_PROPOSE",
       price_ht: 500,
-      price_convoyeur_ht: 300,
       message: "Commande créée avec tarification automatique.",
     });
+    expect(JSON.stringify(res.body)).not.toMatch(/convoyeur/i);
   });
 
   it("propage l'échec de la transaction au gestionnaire d'erreurs", async () => {
