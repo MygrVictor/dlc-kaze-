@@ -1,0 +1,30 @@
+/* Maquette de fiche véhicule — volontairement générique : ni logo ni copie du site Bodemer. */
+:root { --bleu: #11306b; --jaune: #fab600; --ardoise: #2e3f50; --fond: #f0f0f0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--ardoise); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+
+.d-bandeau { margin: 0; padding: 6px 12px; text-align: center; font-size: 0.8rem; background: var(--jaune); color: var(--bleu); font-weight: 600; }
+.d-entete { background: var(--bleu); color: #fff; }
+.d-cadre { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+.d-entete .d-cadre { display: flex; justify-content: space-between; align-items: center; gap: 16px; height: 58px; }
+.d-marque { font-weight: 700; letter-spacing: 0.02em; }
+.d-entete nav { display: flex; gap: 18px; font-size: 0.9rem; opacity: 0.85; }
+@media (max-width: 640px) { .d-entete nav { display: none; } }
+
+.d-fiche { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; padding-top: 24px; padding-bottom: 40px; }
+@media (max-width: 800px) { .d-fiche { grid-template-columns: 1fr; } }
+
+.d-photo { min-height: 300px; display: grid; place-items: center; border-radius: 10px; color: #8a96a3; background: linear-gradient(135deg, #dfe4ea, #c5ced8); font-weight: 600; }
+.d-fil { margin: 0; font-size: 0.8rem; color: #6a7480; }
+h1 { margin: 6px 0 4px; font-size: 1.6rem; line-height: 1.2; color: var(--bleu); }
+.d-detail { margin: 0 0 14px; color: #55606c; }
+.d-prix { margin: 0 0 14px; font-size: 2rem; font-weight: 800; color: var(--bleu); }
+.d-prix small { font-size: 0.9rem; font-weight: 600; }
+.d-points { margin: 0 0 18px; padding-left: 18px; }
+.d-site { margin: 0 0 14px; }
+.d-site label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+.d-site select { width: 100%; padding: 10px; font: inherit; border: 1px solid #cfd6df; border-radius: 6px; background: #fff; }
+
+.d-bouton { display: block; width: 100%; margin: 0 0 10px; padding: 13px 16px; font: inherit; font-weight: 700; color: var(--bleu); background: var(--jaune); border: 0; border-radius: 6px; cursor: pointer; }
+.d-bouton:focus-visible, .d-site select:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+.d-secondaire { color: var(--bleu); background: #fff; border: 2px solid var(--bleu); opacity: 0.6; cursor: not-allowed; }

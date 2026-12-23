@@ -1,0 +1,95 @@
+/* Simulateur de livraison — habillage aux couleurs du Groupe Bodemer
+ * (bleu nuit, jaune, ardoise, gris clair). Les couleurs sont des variables :
+ * un changement de charte se fait ici, en quatre lignes. */
+:root {
+  --bw-bleu: #11306b;
+  --bw-jaune: #fab600;
+  --bw-ardoise: #2e3f50;
+  --bw-fond: #f0f0f0;
+  --bw-bord: #cfd6df;
+  --bw-erreur: #b3261e;
+  --bw-police: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bw-fond);
+  color: var(--bw-ardoise);
+  font: 16px/1.5 var(--bw-police);
+}
+
+.bw { max-width: 560px; margin: 0 auto; padding: 0 0 12px; background: #fff; }
+
+.bw-tete { background: var(--bw-bleu); color: #fff; padding: 18px 20px 16px; border-bottom: 4px solid var(--bw-jaune); }
+.bw-tete h1 { margin: 0; font-size: 1.25rem; line-height: 1.25; font-weight: 700; }
+.bw-vehicule { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.85; }
+
+form, .bw-resultat { padding: 16px 20px 0; }
+
+.bw-champ { margin: 0 0 16px; padding: 0; border: 0; min-width: 0; }
+.bw-etiquette { display: block; margin-bottom: 4px; padding: 0; font-weight: 600; font-size: 0.9rem; color: var(--bw-bleu); }
+.bw-depart { margin: 0; padding: 10px 12px; background: var(--bw-fond); border-radius: 6px; font-size: 0.95rem; }
+
+.bw-auto { position: relative; }
+input[type="text"] {
+  width: 100%; padding: 11px 12px; font: inherit; color: inherit;
+  border: 1px solid var(--bw-bord); border-radius: 6px; background: #fff;
+}
+input[type="text"]:focus-visible, button:focus-visible, summary:focus-visible,
+.bw-option input:focus-visible {
+  outline: 3px solid var(--bw-bleu); outline-offset: 2px;
+}
+input[aria-invalid="true"] { border-color: var(--bw-erreur); }
+
+.bw-suggestions {
+  position: absolute; z-index: 5; left: 0; right: 0; margin: 2px 0 0; padding: 4px 0;
+  list-style: none; background: #fff; border: 1px solid var(--bw-bord); border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(17, 48, 107, 0.15); max-height: 220px; overflow-y: auto;
+}
+.bw-suggestions li { padding: 8px 12px; cursor: pointer; font-size: 0.92rem; }
+.bw-suggestions li[aria-selected="true"], .bw-suggestions li:hover { background: var(--bw-fond); }
+
+.bw-options { display: grid; gap: 6px; }
+.bw-option { display: flex; gap: 10px; align-items: flex-start; padding: 6px 10px; border: 1px solid var(--bw-bord); border-radius: 6px; cursor: pointer; }
+.bw-option input { margin-top: 4px; accent-color: var(--bw-bleu); width: 18px; height: 18px; flex: none; }
+.bw-option b { display: block; font-weight: 600; font-size: 0.95rem; }
+.bw-option small { display: block; color: #55606c; font-size: 0.8rem; line-height: 1.3; }
+
+.bw-bouton {
+  width: 100%; padding: 13px 16px; font: inherit; font-weight: 700; color: var(--bw-bleu);
+  background: var(--bw-jaune); border: 0; border-radius: 6px; cursor: pointer;
+}
+.bw-bouton:hover { filter: brightness(0.96); }
+.bw-bouton[disabled] { opacity: 0.6; cursor: progress; }
+
+.bw-erreur, .bw-aide-champ { color: var(--bw-erreur); font-size: 0.9rem; margin: 8px 20px 0; }
+.bw-aide-champ { margin: 4px 0 0; }
+
+.bw-resultat { margin-top: 18px; border-top: 1px solid var(--bw-bord); }
+.bw-resultat h2 { margin: 0 0 4px; font-size: 1.05rem; color: var(--bw-bleu); }
+.bw-trajet { margin: 0 0 10px; font-size: 0.9rem; color: #55606c; }
+.bw-lignes { list-style: none; margin: 0; padding: 0; }
+.bw-lignes li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--bw-fond); font-size: 0.95rem; }
+.bw-lignes li span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bw-lignes .bw-sur-devis span:last-child { font-style: italic; color: #55606c; }
+.bw-total { display: flex; justify-content: space-between; align-items: baseline; margin: 10px 0 0; font-size: 1.1rem; font-weight: 700; color: var(--bw-bleu); }
+.bw-total strong { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.bw-mention { margin: 2px 0 0; font-size: 0.8rem; color: #55606c; }
+.bw-devis { margin: 12px 0 0; padding: 10px 12px; background: #fff8e1; border-left: 4px solid var(--bw-jaune); font-size: 0.9rem; border-radius: 0 6px 6px 0; }
+.bw-devis p { margin: 0; }
+.bw-devis p + p { margin-top: 6px; }
+.bw-inclus { margin: 14px 0 0; font-size: 0.9rem; }
+.bw-inclus summary { cursor: pointer; font-weight: 600; color: var(--bw-bleu); }
+.bw-inclus ul { margin: 6px 0 0; padding-left: 20px; }
+
+.bw-pied { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 18px 20px 0; padding-top: 10px; border-top: 1px solid var(--bw-fond); font-size: 0.78rem; color: #6a7480; }
+.bw-fermer { padding: 6px 10px; font: inherit; font-size: 0.8rem; color: var(--bw-ardoise); background: transparent; border: 1px solid var(--bw-bord); border-radius: 6px; cursor: pointer; }
+
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bw-resultat { animation: bw-entree 0.2s ease-out; }
+  @keyframes bw-entree { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
