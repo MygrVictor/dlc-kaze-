@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Estimer ma livraison à domicile</title>
+    <link rel="stylesheet" href="widget.css" />
+  </head>
+  <body>
+    <main class="bw" id="app" aria-live="polite">
+      <header class="bw-tete">
+        <h1>Estimer ma livraison à domicile</h1>
+        <p class="bw-vehicule" id="vehicule" hidden></p>
+      </header>
+
+      <p class="bw-erreur" id="erreur-page" role="alert" hidden></p>
+
+      <form id="formulaire" novalidate autocomplete="off">
+        <div class="bw-champ">
+          <span class="bw-etiquette">Départ</span>
+          <p class="bw-depart" id="depart">…</p>
+        </div>
+
+        <div class="bw-champ">
+          <label class="bw-etiquette" for="adresse">Votre adresse de livraison</label>
+          <div class="bw-auto">
+            <input
+              id="adresse"
+              name="adresse"
+              type="text"
+              inputmode="text"
+              maxlength="200"
+              placeholder="N° et rue, code postal, ville"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="suggestions"
+              required
+            />
+            <ul id="suggestions" class="bw-suggestions" role="listbox" hidden></ul>
+          </div>
+          <p class="bw-aide-champ" id="erreur-adresse" role="alert" hidden></p>
+        </div>
+
+        <fieldset class="bw-champ bw-options" id="options">
+          <legend class="bw-etiquette">Options à la carte</legend>
+        </fieldset>
+
+        <button type="submit" class="bw-bouton" id="bouton">Estimer ma livraison</button>
+      </form>
+
+      <section class="bw-resultat" id="resultat" hidden aria-labelledby="titre-resultat">
+        <h2 id="titre-resultat">Votre estimation</h2>
+        <p class="bw-trajet" id="trajet"></p>
+        <ul class="bw-lignes" id="lignes"></ul>
+        <p class="bw-total" id="total" hidden>
+          <span>Total</span><strong id="total-valeur"></strong>
+        </p>
+        <p class="bw-mention" id="mention" hidden>TTC, TVA 20 % incluse.</p>
+        <div class="bw-devis" id="devis" hidden></div>
+        <details class="bw-inclus" id="inclus">
+          <summary>Inclus dans la livraison</summary>
+          <ul id="inclus-liste"></ul>
+        </details>
+      </section>
+
+      <footer class="bw-pied">
+        <span>Livraison assurée par Drive Line Connect</span>
+        <button type="button" class="bw-fermer" id="fermer">Fermer</button>
+      </footer>
+    </main>
+    <script src="widget.js"></script>
+  </body>
+</html>

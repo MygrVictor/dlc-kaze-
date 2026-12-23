@@ -1,0 +1,20 @@
+{
+  "_aide": "Sites de depart proposes par le simulateur. 'code' est le seul element envoye par le navigateur. 'adresse' est l'adresse communiquee ; 'recherche' (facultatif) est la forme utilisee pour la geocoder quand la forme complete n'est pas reconnue par la Base Adresse Nationale. Ne pas inventer d'adresse : tant que 'adresse_a_confirmer' vaut true, l'adresse est a valider avec le Groupe Bodemer. Pour un site connu seulement par sa commune, le depart est le centre de la commune.",
+  "sites": [
+    {
+      "code": "bruz-cap",
+      "nom": "Centre Auto de Préparation",
+      "ville": "Bruz (35)",
+      "adresse": "35170 Bruz",
+      "adresse_a_confirmer": true
+    },
+    {
+      "code": "renault-saint-gregoire",
+      "nom": "Renault Saint-Grégoire",
+      "ville": "Saint-Grégoire (35)",
+      "adresse": "Lieu-Dit la Brosse, Pôle Automobile, 35760 Saint-Grégoire",
+      "recherche": "La Brosse 35760 Saint-Grégoire",
+      "adresse_a_confirmer": true
+    }
+  ]
+}

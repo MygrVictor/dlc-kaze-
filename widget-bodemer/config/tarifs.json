@@ -1,0 +1,86 @@
+{
+  "_aide": [
+    "Fichier de tarifs du simulateur Bodemer. Il ne contient QUE la grille Bodemer : celle de Livr'Auto (Interencheres) est un autre fichier, dans un autre dossier, et ne doit jamais etre melangee a celle-ci.",
+    "Tous les prix sont en euros HT, par vehicule. Un prix a null signifie 'sur devis' : aucune valeur n'est inventee.",
+    "tranches : triees par distance croissante. 'forfait' = prix fixe de la tranche ; 'prix_km' = tarif au km applique a TOUTE la distance (pas de calcul par paliers). Chaque valeur existe en formule A (tout compris) et B (hors carburant).",
+    "Au-dela de la derniere tranche, la livraison est 'sur devis'. Pour fixer un tarif au-dela de 1000 km, ajouter une tranche.",
+    "plancher_tranche : si true, le prix ne descend jamais sous le prix de fin de la tranche precedente (ex. 301 km ne coute pas moins que 300 km). Desactive par defaut : la grille est appliquee telle quelle.",
+    "socle : lignes ajoutees a chaque livraison. options : cochees par le client. 'remplace' liste les codes du socle que l'option remplace.",
+    "prix d'une ligne : null (sur devis) | {\"type\":\"forfait\",\"ht\":N} | {\"type\":\"par_km\",\"ht\":N} | {\"type\":\"pourcentage\",\"pct\":N} (pourcentage du prix de livraison HT)."
+  ],
+  "tva": 0.2,
+  "formule_affichee": "A",
+  "plancher_tranche": false,
+  "tranches": [
+    { "jusqua_km": 100, "forfait": { "A": 180, "B": 160 } },
+    { "jusqua_km": 200, "forfait": { "A": 230, "B": 210 } },
+    { "jusqua_km": 300, "prix_km": { "A": 1.12, "B": 1.0 } },
+    { "jusqua_km": 400, "prix_km": { "A": 1.08, "B": 0.96 } },
+    { "jusqua_km": 500, "prix_km": { "A": 1.05, "B": 0.92 } },
+    { "jusqua_km": 600, "prix_km": { "A": 1.01, "B": 0.88 } },
+    { "jusqua_km": 700, "prix_km": { "A": 0.98, "B": 0.85 } },
+    { "jusqua_km": 800, "prix_km": { "A": 0.93, "B": 0.81 } },
+    { "jusqua_km": 900, "prix_km": { "A": 0.9, "B": 0.78 } },
+    { "jusqua_km": 1000, "prix_km": { "A": 0.86, "B": 0.74 } }
+  ],
+  "socle": [
+    {
+      "code": "nettoyage_exterieur",
+      "libelle": "Nettoyage extérieur",
+      "prix": { "type": "forfait", "ht": 15 }
+    }
+  ],
+  "inclus": [
+    "Mise en main standard",
+    "Plaques W garage",
+    "Documents du véhicule",
+    "Retour du convoyeur",
+    "Péages",
+    "Accompagnement pour les véhicules électriques"
+  ],
+  "options": [
+    {
+      "code": "mise_en_main_complete",
+      "libelle": "Mise en main complète",
+      "description": "Présentation détaillée du véhicule à la livraison.",
+      "prix": null
+    },
+    {
+      "code": "reprise_ancien_vehicule",
+      "libelle": "Reprise de votre ancien véhicule",
+      "description": "Le convoyeur repart avec votre ancien véhicule.",
+      "prix": null
+    },
+    {
+      "code": "livraison_express",
+      "libelle": "Livraison express",
+      "description": "Livraison prioritaire.",
+      "prix": null
+    },
+    {
+      "code": "transport_plateau",
+      "libelle": "Transport sur plateau",
+      "description": "Le véhicule est transporté sans rouler.",
+      "prix": null
+    },
+    {
+      "code": "nettoyage_complet",
+      "libelle": "Nettoyage complet (extérieur et intérieur)",
+      "description": "Remplace le nettoyage extérieur.",
+      "remplace": ["nettoyage_exterieur"],
+      "prix": null
+    },
+    {
+      "code": "appoint_carburant",
+      "libelle": "Appoint de carburant",
+      "description": "Plein ou appoint avant la livraison.",
+      "prix": null
+    },
+    {
+      "code": "recharge_electrique",
+      "libelle": "Recharge électrique",
+      "description": "Recharge de la batterie avant la livraison.",
+      "prix": null
+    }
+  ]
+}

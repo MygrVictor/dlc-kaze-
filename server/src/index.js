@@ -86,6 +86,16 @@ if (isProduction) {
   app.set("trust proxy", 1);
 }
 
+// ── Simulateur de livraison Bodemer (désactivé par défaut) ────
+// Monté AVANT helmet : la page /widget-bodemer doit pouvoir s'afficher en
+// iframe sur bodemerauto.com (frame-ancestors propre au widget), ce que
+// l'X-Frame-Options DENY global interdirait. Seuls /widget-bodemer et
+// /api/widget-bodemer sont concernés. Aucune base de données, aucun effet réel.
+if (process.env.WIDGET_BODEMER_ENABLED === "true") {
+  app.use(require("../../widget-bodemer/routes"));
+  console.log("🧩  Simulateur Bodemer actif sur /widget-bodemer/demo/");
+}
+
 // ── Sécurité — Headers ──────────────────────────────────────
 app.use(
   helmet({

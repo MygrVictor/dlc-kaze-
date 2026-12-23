@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Fiche véhicule — maquette de démonstration</title>
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <p class="d-bandeau">
+      Maquette de démonstration du simulateur de livraison — page fictive, sans lien avec
+      le site du Groupe Bodemer.
+    </p>
+
+    <header class="d-entete">
+      <div class="d-cadre">
+        <span class="d-marque">Concession partenaire</span>
+        <nav aria-label="Navigation de la maquette"><span>Neuf</span><span>Occasion</span><span>Financement</span><span>Reprise</span></nav>
+      </div>
+    </header>
+
+    <main class="d-cadre d-fiche">
+      <div class="d-photo" role="img" aria-label="Emplacement de la photo du véhicule"><span>Photo du véhicule</span></div>
+
+      <section class="d-infos">
+        <p class="d-fil">Occasion › Citadines › Exemple</p>
+        <h1>Citadine d'exemple — 1.0 essence</h1>
+        <p class="d-detail">2023 · 18 450 km · Boîte manuelle · Essence</p>
+        <p class="d-prix">14 990 € <small>TTC</small></p>
+
+        <ul class="d-points">
+          <li>Garantie 12 mois</li>
+          <li>Révisé et contrôlé</li>
+          <li>Disponible en concession</li>
+        </ul>
+
+        <div class="d-site">
+          <label for="site">Site où se trouve le véhicule</label>
+          <select id="site"></select>
+        </div>
+
+        <button type="button" class="d-bouton" id="ouvrir" data-bodemer-livraison data-site="" data-vehicle-label="Citadine d'exemple — 1.0 essence">
+          Estimer ma livraison à domicile
+        </button>
+        <button type="button" class="d-bouton d-secondaire" disabled>Contacter la concession</button>
+      </section>
+    </main>
+
+    <script src="demo.js"></script>
+    <script src="../embed.js" defer></script>
+  </body>
+</html>

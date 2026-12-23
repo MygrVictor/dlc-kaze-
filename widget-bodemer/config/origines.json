@@ -1,0 +1,4 @@
+{
+  "_aide": "Pages autorisees a afficher le simulateur dans une iframe (frame-ancestors) et a recevoir ses messages (postMessage, origine exacte). Origines supplementaires : variable WIDGET_BODEMER_ORIGINES, separees par des virgules (ex. un site de recette).",
+  "origines": ["https://www.bodemerauto.com", "https://bodemerauto.com"]
+}
