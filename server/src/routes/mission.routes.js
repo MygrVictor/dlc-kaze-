@@ -40,10 +40,19 @@ const {
 const router = express.Router();
 const ROLES_CONVOYABLES = ["convoyeur", "admin"];
 
+// Champs que seuls les administrateurs voient. `price_convoyeur` est ce que
+// DLC verse au convoyeur : le laisser dans la réponse d'un client lui livre
+// la marge de DLC, même si aucun écran ne l'affiche (il suffit d'ouvrir
+// l'onglet Réseau du navigateur). Les identifiants Telegram et le compteur
+// de messages non lus sont des données internes, sans usage côté client.
 const ADMIN_ONLY_MISSION_FIELDS = [
   "purchase_order_number",
   "comments",
   "convoyeur_comments",
+  "price_convoyeur",
+  "telegram_chat_id",
+  "telegram_message_id",
+  "unread_by_admin",
 ];
 
 const missionPourUtilisateur = (mission, user) => {
