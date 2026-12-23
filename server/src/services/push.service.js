@@ -19,6 +19,7 @@
  *   Changer les clés invalide tous les abonnements existants.
  */
 const webpush = require("web-push");
+const { remunerationConvoyeur } = require("../lib/confidentialite");
 const db = require("../db");
 
 const CLE_PUBLIQUE = process.env.VAPID_PUBLIC_KEY;
@@ -144,7 +145,8 @@ function ville(adresse) {
  * transmises : une notification s'affiche sur l'écran verrouillé.
  */
 function composerNotification(mission, lien) {
-  const remuneration = mission.price_convoyeur || mission.price;
+  // Jamais `mission.price` : prix payé par le client (voir lib/confidentialite.js).
+  const remuneration = remunerationConvoyeur(mission);
   const restitution = Boolean(mission.restitution_retour_address);
   const titre = mission.is_urgent
     ? restitution

@@ -292,13 +292,14 @@ describe("notifierMissionDisponible", () => {
     expect(derniersParametres().join(" ")).not.toContain("600");
   });
 
-  it("retombe sur le prix global sans rémunération dédiée", async () => {
+  it("n'annonce jamais le prix client sans rémunération dédiée", async () => {
     await service.notifierMissionDisponible([CONVOYEUR], {
       ...MISSION,
       price_convoyeur: null,
     });
 
-    expect(derniersParametres()[4]).toBe("600 €");
+    expect(derniersParametres()[4]).toBe("à définir");
+    expect(JSON.stringify(derniersParametres())).not.toContain("600");
   });
 
   it("indique « à définir » quand aucun prix n'est fixé", async () => {

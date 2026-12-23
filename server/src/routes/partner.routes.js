@@ -10,6 +10,31 @@ const pricingService = require("../services/pricing.service");
 
 const router = express.Router();
 
+/**
+ * Détail de prix communiqué au partenaire.
+ *
+ * Ni le prix convoyeur, ni le ratio qui le produit (la marge de DLC), ni
+ * l'identifiant de la règle de tarification : ces éléments restent chez
+ * nous. Le partenaire ne voit que ce qu'il paie. Liste blanche, pour qu'un
+ * champ ajouté plus tard au calcul ne sorte pas sans que quelqu'un l'ait
+ * décidé.
+ */
+const CHAMPS_BREAKDOWN_PARTENAIRE = [
+  "fixed",
+  "variable",
+  "vehicle_multiplier",
+  "services",
+  "services_total",
+  "vat_rate",
+];
+const breakdownPartenaire = (breakdown = {}) =>
+  Object.fromEntries(
+    CHAMPS_BREAKDOWN_PARTENAIRE.filter((k) => k in breakdown).map((k) => [
+      k,
+      breakdown[k],
+    ]),
+  );
+
 // Limiteur dédié à l'API partenaire : borne les tentatives de devinette de
 // clé et l'usage abusif, indépendamment du limiteur global.
 const partnerLimiter = rateLimit({
@@ -60,9 +85,8 @@ router.post("/devis", async (req, res, next) => {
       distance_km: result.distance_km,
       price_ht: result.price_ht,
       price_ttc: result.price_ttc,
-      price_convoyeur_ht: result.price_convoyeur_ht,
       expires_at: quote.expires_at,
-      breakdown: result.breakdown,
+      breakdown: breakdownPartenaire(result.breakdown),
     });
   } catch (err) {
     next(err);
@@ -173,7 +197,6 @@ router.post("/commandes", async (req, res, next) => {
       mission_id: mission.id,
       status: mission.status,
       price_ht: mission.price,
-      price_convoyeur_ht: mission.price_convoyeur,
       message: "Commande créée avec tarification automatique.",
     });
   } catch (err) {

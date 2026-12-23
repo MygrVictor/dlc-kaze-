@@ -436,13 +436,15 @@ describe("notifyMissionDisponible", () => {
     expect(html).not.toContain("600 €");
   });
 
-  it("retombe sur le prix client si la rémunération n'est pas fixée", async () => {
+  it("n'annonce jamais le prix client quand la rémunération n'est pas fixée", async () => {
     await emailService.notifyMissionDisponible([CONVOYEURS[0]], {
       ...MISSION,
       price_convoyeur: null,
     });
 
-    expect(dernierEnvoi().html).toContain("600 €");
+    const html = dernierEnvoi().html;
+    expect(html).not.toContain("600 €");
+    expect(html).not.toContain("Rémunération");
   });
 
   it("masque la ligne de rémunération quand aucun prix n'est fixé", async () => {

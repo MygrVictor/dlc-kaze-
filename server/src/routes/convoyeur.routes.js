@@ -9,6 +9,7 @@ const kazeService = require("../services/kaze.service");
 const telegramService = require("../services/telegram.service");
 const pushService = require("../services/push.service");
 const syncService = require("../services/sync.service");
+const { pourConvoyeur } = require("../lib/confidentialite");
 const {
   auditLog,
   isValidMobile,
@@ -97,27 +98,10 @@ async function effacerAnnonceTelegramSiBesoin(mission) {
   }
 }
 
-/**
- * Les convoyeurs ne doivent jamais recevoir les commentaires généraux client
- * (`comments`). Seules les consignes opérationnelles filtrées
- * (`convoyeur_comments`) sont exposées après attribution.
- */
-function missionPourConvoyeur(mission) {
-  if (!mission || typeof mission !== "object") return mission;
-
-  const copie = { ...mission };
-  delete copie.comments;
-  // Note commerciale adressée au client avec le devis.
-  delete copie.devis_note_client;
-
-  if (copie.raw && typeof copie.raw === "object") {
-    const brut = { ...copie.raw };
-    delete brut.comments;
-    copie.raw = brut;
-  }
-
-  return copie;
-}
+// Vue d'une mission pour un convoyeur : ni commentaires généraux du client,
+// ni prix payé par le client — `price` y est sa rémunération (voir
+// lib/confidentialite.js).
+const missionPourConvoyeur = pourConvoyeur;
 
 /**
  * État du dossier d'un convoyeur.
@@ -959,7 +943,7 @@ router.post("/missions/:id/prendre", async (req, res, next) => {
     }
 
     res.json({
-      mission: updatedMission,
+      mission: missionPourConvoyeur(updatedMission),
       trajetsLies: trajetsLies.map((m) => m.id),
       message: trajetsLies.length
         ? "Restitution prise : l'aller et le retour vous sont attribués."
